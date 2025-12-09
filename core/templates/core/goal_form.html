@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+    <h2 style="text-align: center;">Set Savings Goal</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Goal</button>
+    </form>
+    <br>
+    <div style="text-align: center;">
+        <a href="{% url 'dashboard' %}">Cancel</a>
+    </div>
+{% endblock %}

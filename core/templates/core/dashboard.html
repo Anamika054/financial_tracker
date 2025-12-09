@@ -1,0 +1,66 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+    <h1>Welcome, {{ user.username }}</h1>
+    
+    <div class="summary-section">
+        <div class="card income">
+            <h3>Total Income</h3>
+            <h2>${{ income_total }}</h2>
+        </div>
+        <div class="card expense">
+            <h3>Total Expenses</h3>
+            <h2>${{ expense_total }}</h2>
+        </div>
+        <div class="card balance">
+            <h3>Net Balance</h3>
+            <h2>${{ net_balance }}</h2>
+        </div>
+    </div>
+
+    <hr>
+
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>My Savings Goals</h2>
+        <a href="{% url 'add_goal' %}" class="btn">＋ Add Goal</a>
+    </div>
+
+    <ul class="goal-list">
+        {% for goal in goals %}
+            <li>
+                <strong>{{ goal.name }}</strong>
+                <span style="float: right;">Target: ${{ goal.target_amount }}</span>
+                <br>
+                <small>Deadline: {{ goal.deadline }}</small>
+            </li>
+        {% empty %}
+            <p>No savings goals set yet.</p>
+        {% endfor %}
+    </ul>
+
+    <h2>Recent Transactions</h2>
+    <table border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="background: #ddd;">
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transactions %}
+                <tr>
+                    <td>{{ t.date }}</td>
+                    <td>{{ t.category }}</td>
+                    <td>{{ t.description }}</td>
+                    <td style="color: {% if t.type == 'income' %}green{% else %}red{% endif %};">
+                        {{ t.amount }}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4">No transactions found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
